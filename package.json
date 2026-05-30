@@ -1,9 +1,9 @@
 {
-  "name": "log-tail",
+  "name": "@lowdep/log-tail",
   "version": "1.0.0",
   "description": "Cross-platform tail -f with regex filtering, multi-file, JSON pretty-print, and color — zero dependencies",
   "bin": {
-    "log-tail": "./bin/log-tail.js"
+    "log-tail": "bin/log-tail.js"
   },
   "keywords": [
     "tail",
@@ -30,8 +30,18 @@
   "engines": {
     "node": ">=14"
   },
+  "files": [
+    "bin/"
+  ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/Rushabh5000/log-tail"
+    "url": "git+https://github.com/Rushabh5000/log-tail.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Rushabh5000/log-tail/issues"
+  },
+  "homepage": "https://github.com/Rushabh5000/log-tail#readme",
+  "publishConfig": {
+    "access": "public"
   }
 }
