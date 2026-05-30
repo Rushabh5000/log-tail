@@ -14,11 +14,22 @@
     "filter",
     "developer-tools",
     "cross-platform",
-    "zero-dependencies"
+    "zero-dependencies",
+    "tail -f windows",
+    "tail follow",
+    "log viewer",
+    "follow logs",
+    "tail logs",
+    "log tail",
+    "live logs",
+    "json logs",
+    "zero dependencies"
   ],
   "author": "Rushabh Shah",
   "license": "MIT",
-  "engines": { "node": ">=14" },
+  "engines": {
+    "node": ">=14"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/Rushabh5000/log-tail"
