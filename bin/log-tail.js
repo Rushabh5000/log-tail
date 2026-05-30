@@ -86,9 +86,13 @@ function tailFile(filePath, opts, onLine, fileLabel) {
       const buf = Buffer.alloc(chunkSize);
       fs.readSync(fd, buf, 0, chunkSize, Math.max(0, size - chunkSize));
       fs.closeSync(fd);
-      const text   = buf.toString('utf8');
-      const lineArr = text.split(/\r?\n/);
-      const lastN   = lineArr.slice(-lines - 1, -1);  // skip incomplete first line
+      const text     = buf.toString('utf8');
+      const lineArr  = text.split(/\r?\n/);
+      // Drop trailing empty string if file ended with newline
+      if (lineArr.length && lineArr[lineArr.length - 1] === '') lineArr.pop();
+      // Drop first entry if our read window started mid-line
+      if (chunkSize < size && lineArr.length) lineArr.shift();
+      const lastN    = lineArr.slice(-lines);
       for (const line of lastN) if (line) onLine(line, fileLabel);
     }
     position = size;
