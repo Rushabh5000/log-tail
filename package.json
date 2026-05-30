@@ -1,0 +1,26 @@
+{
+  "name": "log-tail",
+  "version": "1.0.0",
+  "description": "Cross-platform tail -f with regex filtering, multi-file, JSON pretty-print, and color — zero dependencies",
+  "bin": {
+    "log-tail": "./bin/log-tail.js"
+  },
+  "keywords": [
+    "tail",
+    "log",
+    "logs",
+    "cli",
+    "follow",
+    "filter",
+    "developer-tools",
+    "cross-platform",
+    "zero-dependencies"
+  ],
+  "author": "Rushabh Shah",
+  "license": "MIT",
+  "engines": { "node": ">=14" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rushabh5000/log-tail"
+  }
+}
