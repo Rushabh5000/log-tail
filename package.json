@@ -1,6 +1,6 @@
 {
   "name": "@lowdep/log-tail",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Cross-platform tail -f with regex filtering, multi-file, JSON pretty-print, and color — zero dependencies",
   "bin": {
     "log-tail": "bin/log-tail.js"

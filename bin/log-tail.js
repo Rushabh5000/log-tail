@@ -179,14 +179,26 @@ ${bold('EXAMPLES')}
   process.exit(positional.length ? 0 : 1);
 }
 
+function safeRegExp(pattern, flags) {
+  if (!pattern) return null;
+  try { return new RegExp(pattern, flags); }
+  catch (e) { console.error(red(`\nInvalid regex "${pattern}": ${e.message}\n`)); process.exit(1); }
+}
+
 const files       = positional.map(p => path.resolve(p));
 const numLines    = parseInt(getFlag('--lines', '-n') || '10', 10);
 const noFollow    = hasFlag('--no-follow');
 const follow      = !noFollow;
-const grepPattern = getFlag('--grep') ? new RegExp(getFlag('--grep')) : null;
-const excludePat  = getFlag('--exclude') ? new RegExp(getFlag('--exclude')) : null;
-const highlight   = getFlag('--highlight') ? new RegExp(getFlag('--highlight'), 'g') : null;
+const grepPattern = safeRegExp(getFlag('--grep'));
+const excludePat  = safeRegExp(getFlag('--exclude'));
+const highlight   = safeRegExp(getFlag('--highlight'), 'g');
 const pollInterval= parseInt(getFlag('--interval') || '250', 10);
+if (!Number.isInteger(numLines) || numLines < 0) {
+  console.error(red(`\nInvalid value for --lines: must be a non-negative integer\n`)); process.exit(1);
+}
+if (!Number.isInteger(pollInterval) || pollInterval < 1) {
+  console.error(red(`\nInvalid value for --interval: must be a positive integer\n`)); process.exit(1);
+}
 const noColor     = hasFlag('--no-color');
 const jsonMode    = hasFlag('--json');
 
